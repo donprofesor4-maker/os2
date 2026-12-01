@@ -39,3 +39,9 @@ Pruebas: `node tests/gimnasio-mouse.cjs`. Se verificaron también arrastres real
 ## Registro automático por nombre
 
 Bienvenida OS2 con nombre y apellido. Avance separado para los modos normal y avanzado, Puntos, Gimnasio del mouse y los tres niveles de Detectives. El botón Cambiar alumno cambia la identidad sin mezclar sus partidas. Los registros se envían mediante la implementación existente de Apps Script a las pestañas privadas OS2_Resumen, OS2_Avance, OS2_Accesos y OS2_Envios. Las claves anteriores sin nombre se conservan intactas. El guardado pendiente se reintenta al recuperar conexión.
+
+## Nuevos juegos en botones independientes
+
+Puntos 2 ofrece diez dibujos nuevos con 330 puntos, con las series y el mouse guía del juego anterior. Gimnasio del mouse 2 contiene doce niveles de arrastre (53 entregas) y doce rutas. Fases de la Luna tiene doce retos para reconocer las cuatro fases principales, distinguir las ocho fases y ordenar el ciclo; incluye guía, pistas, sonido opcional apagado y estrellas. Contenido astronómico contrastado con NASA Space Place y NASA Moon Phases.
+
+Los juegos anteriores no se reemplazan. Los nuevos avances usan actividades separadas: puntos-2, gimnasio-2 y luna.
