@@ -6,7 +6,7 @@ Escritorio educativo para segundo de primaria.
 - Avanzado: 30 misiones de organización, copiar y cortar, frases cortas y tres diapositivas.
 - Barra de tareas, menú Inicio, globitos con instrucciones, tolerancia ortográfica y reinicio por modo.
 
-Las actividades y los archivos se simulan en el navegador. Al recargar se inicia una partida nueva.
+Las actividades y los archivos se simulan en el navegador. Al escribir el mismo nombre en este navegador se recupera su práctica.
 
 
 ## Puntos - Segundo
@@ -20,7 +20,7 @@ Acceso de un clic desde el escritorio a `actividades/puntos/`. Adaptación del j
 
 El mouse guía se ve desde el primer punto y en todos los dibujos y modos. El botón que deben pulsar se ilumina con su LED: verde a la izquierda y morado a la derecha. El texto también identifica el botón, sin depender solo del color. La guía cambia después de cada punto correcto. Los errores de número o de botón no avanzan el dibujo; no hay temporizador.
 
-Mantiene los modos Explorador (ayuda visual), Investigador y Experto. El sonido empieza apagado. Teclado: Enter o espacio para izquierdo, Mayús+Enter o Mayús+espacio para derecho. El progreso usa `os2-puntos-v1`, separado del juego de OS1. Se conserva por navegador; no hay sincronización escolar. El evento `os2-puntos:completed` incluye serie, números inicial/final, intentos y errores de la partida.
+Mantiene los modos Explorador (ayuda visual), Investigador y Experto. El sonido empieza apagado. Teclado: Enter o espacio para izquierdo, Mayús+Enter o Mayús+espacio para derecho. El progreso usa `os2-puntos-v1`, separado del juego de OS1. Se conserva por alumno en este navegador y se envía al registro privado del profesor. El evento `os2-puntos:completed` incluye serie, números inicial/final, intentos y errores de la partida.
 
 Pruebas: `node tests/puntos.cjs` comprueba los 265 puntos, series, LED, ambos botones, alternancia, teclado, errores sin avance, desbloqueos, reinicio y almacenamiento independiente.
 
@@ -32,6 +32,10 @@ Botón de un clic en el escritorio principal: `actividades/gimnasio-mouse/`. Inc
 - **Arrastrar y soltar:** 24 entregas en total. Sujetar un útil con el botón izquierdo, moverlo y soltarlo por completo dentro de su casilla. Un clic solo no acredita; las casillas se reducen gradualmente. Los errores devuelven el útil a su posición para reintentar.
 - **Caminos con el mouse:** rutas progresivamente más estrechas, con segmentos rectos y diagonales. Clic en Salida, mover sin mantener pulsado y confirmar Meta. Se deben alcanzar las paradas en orden; los segmentos entre eventos del mouse también se comprueban para impedir atajos. Al salir, Reanudar conserva la última parada.
 
-Mouse guía con LED desde el inicio. Durante el arrastre indica mantener el izquierdo; durante el recorrido señala mover sin pulsar. No hay temporizador. Progreso, fecha, intentos y errores de cada nivel completado se conservan en este navegador mediante `os2-gimnasio-mouse-v1`. No hay sincronización entre equipos. El evento local `os2-mouse:completed` contiene el resultado; no transmite información a servicios externos. Los caminos están pensados para mouse o trackpad.
+Mouse guía con LED desde el inicio. Durante el arrastre indica mantener el izquierdo; durante el recorrido señala mover sin pulsar. No hay temporizador. Progreso, fecha, intentos y errores de cada nivel completado se conservan en este navegador mediante `os2-gimnasio-mouse-v1`. La reanudación entre equipos queda pendiente; el profesor recibe el registro centralizado. El evento local `os2-mouse:completed` contiene el resultado; además alimenta el registro privado del profesor. Los caminos están pensados para mouse o trackpad.
 
 Pruebas: `node tests/gimnasio-mouse.cjs`. Se verificaron también arrastres reales en navegador, rechazo de clics sin movimiento, recorrido, recuperación desde una parada y confirmación de meta. Puntos y las actividades anteriores de OS2 se conservan.
+
+## Registro automático por nombre
+
+Bienvenida OS2 con nombre y apellido. Avance separado para los modos normal y avanzado, Puntos, Gimnasio del mouse y los tres niveles de Detectives. El botón Cambiar alumno cambia la identidad sin mezclar sus partidas. Los registros se envían mediante la implementación existente de Apps Script a las pestañas privadas OS2_Resumen, OS2_Avance, OS2_Accesos y OS2_Envios. Las claves anteriores sin nombre se conservan intactas. El guardado pendiente se reintenta al recuperar conexión.
