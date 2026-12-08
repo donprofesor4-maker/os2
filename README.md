@@ -54,3 +54,7 @@ Botón independiente en `actividades/pixel-luna/`. 24 retos: ocho fases con plan
 Los dibujos y retos se guardan por nombre en este navegador mediante la actividad independiente `pixel-luna`. El servidor admite la actividad independiente pixel-luna con 24 retos. Se envía el estado completo: dibujos en curso, colección de ocho fases, estudio libre, intentos, errores y retos acreditados. Al volver a abrir Pixel Luna, también se envía el avance local anterior. No cambia el registro de los otros juegos ni su progreso.
 
 Pruebas: `node tests/pixel-luna.cjs`; prueba real en navegador de arrastres, corrección al 93 %, final al 100 %, estrella, desbloqueo y recuperación tras recargar.
+
+## Confirmación al regresar al escritorio
+
+La sesión de la pestaña se conserva al navegar entre OS2 y sus actividades. Al regresar al escritorio se pregunta «¿Eres [nombre]?»: Sí continúa con la misma identidad y progreso; No abre el formulario para otro alumno. El primer ingreso sigue pidiendo nombre. También se comprueba al restaurar la página con Atrás. Cambiar alumno permite escribir otra identidad sin borrar prácticas. Prueba: `node tests/identidad.cjs`.
