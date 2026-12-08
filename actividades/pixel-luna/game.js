@@ -3,7 +3,7 @@ const E=PixelLuna,$=id=>document.getElementById(id),COLORS=['#0b1526','#34445f',
 let level=0,chapter=0,free=false,guide=true,ready=false,color=2,tool='pencil',cells=[],completed=[],drafts={},paintings={},history=[],future=[],drawing=false,strokeBefore=null,lastCell=-1,focusCell=0,wrong=[],solved=false,attempts=0,errors=0,saveTimer;
 const reg=()=>window.OS2Registro,task=()=>E.tasks[level],size=()=>free?24:task().size,key=()=>free?'free':String(level),expected=()=>E.target(task().phase,size()),unlocked=n=>n===0||completed.includes(n)||completed.includes(n-1);
 function snapshot(){return {version:1,level,free,completed:[...completed],drafts:{...drafts,[key()]:cells.join('')},paintings,attempts,errors};}
-function save(){if(!ready)return;drafts[key()]=cells.join('');clearTimeout(saveTimer);saveTimer=setTimeout(()=>reg().save('pixel-luna',snapshot()),300);}
+function save(){if(!ready)return;drafts[key()]=cells.join('');reg().save('pixel-luna',snapshot());}
 function remember(){drafts[key()]=cells.join('');}
 function updateTools(){$('undo').disabled=!history.length;$('redo').disabled=!future.length;['pencil','bucket'].forEach(k=>$(k).setAttribute('aria-pressed',String(tool===k)));$('guide').disabled=free||!task().guide;$('guide').textContent=free?'Dibujo libre':task().guide?(guide?'Plantilla encendida':'Plantilla apagada'):'Sin plantilla';$('guide').setAttribute('aria-pressed',String(guide&&!free&&task().guide));}
 function palette(){$('palette').replaceChildren();LABELS.slice(0,free?6:3).forEach((name,i)=>{const b=document.createElement('button');b.innerHTML='<span class="swatch" style="background:'+COLORS[i]+'"></span><span>'+name+'</span>';b.setAttribute('aria-pressed',String(i===color));b.onclick=()=>{color=i;palette();};$('palette').append(b);});}

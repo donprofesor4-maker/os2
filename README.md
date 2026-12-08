@@ -51,6 +51,6 @@ Los juegos anteriores no se reemplazan. Los nuevos avances usan actividades sepa
 
 Botón independiente en `actividades/pixel-luna/`. 24 retos: ocho fases con plantilla en 12 × 12, ocho sin plantilla en 16 × 16 y ocho expertas en 24 × 24. Lápiz por arrastre o teclado, relleno conectado, borrar, deshacer/rehacer, comprobación al 95 % y cinco pistas de casillas. Galería con las ocho fases y exportación PNG individual o lámina completa de 1600 × 1040. Estudio libre de seis colores.
 
-Los dibujos y retos se guardan por nombre en este navegador mediante la actividad independiente `pixel-luna`. El servidor actual rechaza esta actividad nueva, por lo que se mantiene local, sin encolar envíos que no podría aceptar. No cambia el registro de los otros juegos ni su progreso.
+Los dibujos y retos se guardan por nombre en este navegador mediante la actividad independiente `pixel-luna`. El servidor admite la actividad independiente pixel-luna con 24 retos. Se envía el estado completo: dibujos en curso, colección de ocho fases, estudio libre, intentos, errores y retos acreditados. Al volver a abrir Pixel Luna, también se envía el avance local anterior. No cambia el registro de los otros juegos ni su progreso.
 
 Pruebas: `node tests/pixel-luna.cjs`; prueba real en navegador de arrastres, corrección al 93 %, final al 100 %, estrella, desbloqueo y recuperación tras recargar.
