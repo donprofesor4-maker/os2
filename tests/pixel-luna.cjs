@@ -1,0 +1,6 @@
+const assert=require('node:assert/strict'),E=require('../actividades/pixel-luna/engine.js');
+assert.equal(E.tasks.length,24);assert.equal(new Set(E.tasks.map(t=>t.phase)).size,8);
+for(const t of E.tasks){const a=E.target(t.phase,t.size);assert.equal(a.length,t.size**2);assert(a.some(v=>v>0));assert(a.some(v=>v===0));assert(E.score(a,a).pass);assert(!E.score(Array(a.length).fill(0),a).pass);assert(!E.score(Array(a.length).fill(2),a).pass);const light=a.filter(v=>v===2).length,dark=a.filter(v=>v===1).length;if(t.phase===0)assert.equal(light,0);else if(t.phase===4)assert.equal(dark,0);else assert(light>0&&dark>0);}
+for(const n of [12,16,24]){const a=Array.from({length:8},(_,i)=>E.target(i,n));assert(a[1].filter(v=>v===2).length<a[2].filter(v=>v===2).length);assert(a[2].filter(v=>v===2).length<a[3].filter(v=>v===2).length);for(let y=0;y<n;y++)for(let x=0;x<n;x++){assert.equal(a[1][y*n+x],a[7][y*n+n-1-x]);assert.equal(a[2][y*n+x],a[6][y*n+n-1-x]);assert.equal(a[3][y*n+x],a[5][y*n+n-1-x]);}}
+const original=[0,1,0,0,1,0,0,1,0],f=E.fill(original,3,0,2);assert.deepEqual(original,[0,1,0,0,1,0,0,1,0]);assert.deepEqual(f,[2,1,0,2,1,0,2,1,0]);assert.deepEqual(E.fill(f,3,0,2),f);
+console.log('OK: 24 objetivos, ocho fases, iluminación creciente/menguante, inversión, rechazo de lienzo vacío/pintado entero y relleno conectado.');

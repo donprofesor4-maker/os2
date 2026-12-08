@@ -1,0 +1,9 @@
+(function(root){'use strict';
+const names=['Luna nueva','Luna creciente','Cuarto creciente','Gibosa creciente','Luna llena','Gibosa menguante','Cuarto menguante','Luna menguante'];
+const facts=['Casi no vemos iluminada la cara que mira hacia la Tierra.','Una franja iluminada comienza a crecer.','Vemos la mitad iluminada y la luz visible sigue aumentando.','Más de la mitad se ve iluminada, antes de la luna llena.','Vemos toda la cara iluminada que mira hacia la Tierra.','Después de la luna llena, la parte iluminada empieza a disminuir.','Vemos la mitad iluminada y la luz visible sigue disminuyendo.','Queda una franja iluminada antes de volver a luna nueva.'];
+const tasks=Array.from({length:24},(_,id)=>({id,phase:id%8,size:id<8?12:id<16?16:24,chapter:Math.floor(id/8),guide:id<8}));
+function target(phase,size){const a=[],r=size*.43;for(let y=0;y<size;y++)for(let x=0;x<size;x++){const dx=x+.5-size/2,dy=y+.5-size/2;if(dx*dx+dy*dy>r*r){a.push(0);continue;}const h=Math.sqrt(Math.max(0,r*r-dy*dy));let lit=phase===4;if(phase>0&&phase<4)lit=dx>Math.cos(phase*Math.PI/4)*h;if(phase>4)lit=dx< -Math.cos(phase*Math.PI/4)*h;a.push(lit?2:1);}return a;}
+function score(paint,expected){let total=0,right=0,wrong=[];expected.forEach((v,i)=>{if(v||paint[i]){total++;if(paint[i]===v)right++;else wrong.push(i)}});return {percent:total?Math.floor(right/total*100):0,wrong,pass:wrong.length===0||total>0&&right/total>=.95};}
+function fill(cells,size,start,color){const out=[...cells],old=out[start];if(old===color)return out;const todo=[start];out[start]=color;while(todo.length){const i=todo.pop(),x=i%size,y=Math.floor(i/size);for(const next of [x>0?i-1:-1,x<size-1?i+1:-1,y>0?i-size:-1,y<size-1?i+size:-1])if(next>=0&&out[next]===old){out[next]=color;todo.push(next);}}return out;}
+const api={names,facts,tasks,target,score,fill};if(typeof module!=='undefined')module.exports=api;else root.PixelLuna=api;
+})(typeof window==='undefined'?globalThis:window);

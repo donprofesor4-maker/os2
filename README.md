@@ -45,3 +45,12 @@ Bienvenida OS2 con nombre y apellido. Avance separado para los modos normal y av
 Puntos 2 ofrece diez dibujos nuevos con 330 puntos, con las series y el mouse guía del juego anterior. Gimnasio del mouse 2 contiene doce niveles de arrastre (53 entregas) y doce rutas. Fases de la Luna tiene doce retos para reconocer las cuatro fases principales, distinguir las ocho fases y ordenar el ciclo; incluye guía, pistas, sonido opcional apagado y estrellas. Contenido astronómico contrastado con NASA Space Place y NASA Moon Phases.
 
 Los juegos anteriores no se reemplazan. Los nuevos avances usan actividades separadas: puntos-2, gimnasio-2 y luna.
+
+
+## Pixel Luna
+
+Botón independiente en `actividades/pixel-luna/`. 24 retos: ocho fases con plantilla en 12 × 12, ocho sin plantilla en 16 × 16 y ocho expertas en 24 × 24. Lápiz por arrastre o teclado, relleno conectado, borrar, deshacer/rehacer, comprobación al 95 % y cinco pistas de casillas. Galería con las ocho fases y exportación PNG individual o lámina completa de 1600 × 1040. Estudio libre de seis colores.
+
+Los dibujos y retos se guardan por nombre en este navegador mediante la actividad independiente `pixel-luna`. El servidor actual rechaza esta actividad nueva, por lo que se mantiene local, sin encolar envíos que no podría aceptar. No cambia el registro de los otros juegos ni su progreso.
+
+Pruebas: `node tests/pixel-luna.cjs`; prueba real en navegador de arrastres, corrección al 93 %, final al 100 %, estrella, desbloqueo y recuperación tras recargar.
